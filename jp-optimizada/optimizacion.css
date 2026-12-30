@@ -1,4 +1,4 @@
-/* Optimización de la landing del estudio actuarial (30-dic-2026, reunión de MKT).
+/* Optimización de la landing del estudio actuarial (30-dic-2026, reunión de MKT). v2.
    Supone dos cambios de estructura hechos en Webflow: (1) la tarjeta de cifras (.info_hero_template) vive dentro de la
    primera celda del hero, y (2) el flujo «Qué pasa después de enviar» (.lp_ruta) vive en una tarjeta propia
    (.form_card) debajo del formulario. */
