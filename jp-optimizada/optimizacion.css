@@ -1,0 +1,195 @@
+/* Optimización de la landing del estudio actuarial (30-dic-2026, reunión de MKT).
+   Supone dos cambios de estructura hechos en Webflow: (1) la tarjeta de cifras (.info_hero_template) vive dentro de la
+   primera celda del hero, y (2) el flujo «Qué pasa después de enviar» (.lp_ruta) vive en una tarjeta propia
+   (.form_card) debajo del formulario. */
+
+/* ---------- Hero: foto de fondo con el formulario encima (escritorio) ---------- */
+@media (min-width: 992px) {
+  .main_hero .bento_grid_templates {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px) !important;
+    grid-template-rows: auto !important;
+    column-gap: 48px;
+    align-items: center;
+    padding: 30px 40px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .75), 0 1px 8px rgba(15, 23, 42, .32);
+  }
+  .main_hero .bento_grid_templates > .w-layout-cell { grid-row: auto !important; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(1) { grid-column: 1 !important; display: flex; flex-direction: column; gap: 28px; align-self: center; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(2) { grid-column: 2 !important; display: flex; flex-direction: column; gap: 12px; align-self: center; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(3) { display: none; }
+
+  .main_hero .lp_foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #0b1230;
+    pointer-events: none;
+  }
+  .main_hero .lp_foto .lp_foto_img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+  .main_hero .lp_foto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(8, 15, 42, .88) 0%, rgba(8, 15, 42, .7) 42%, rgba(8, 15, 42, .3) 72%, rgba(8, 15, 42, .16) 100%);
+  }
+  .main_hero .lp_foto::after { display: none; }
+}
+
+/* Texto del hero sobre la foto */
+.main_hero .chipset_cards {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .32);
+  box-shadow: none;
+  align-self: flex-start;
+}
+.main_hero .chipset_cards .text_chip_cards,
+.main_hero .chipset_cards .icon_chip { color: #fff; }
+.main_hero h1.text-displaymedium {
+  color: #fff;
+  font-size: clamp(34px, 3.3vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.5px;
+  margin: 0;
+  text-wrap: balance;
+}
+.main_hero .paragraph_template { display: none; }
+
+/* Cifras con ícono */
+.main_hero .form_card:has(> .info_hero_template) {
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .12);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.main_hero .info_hero_template { gap: 20px; }
+.main_hero .lp_stat { position: relative; padding-left: 0; }
+.main_hero .lp_stat::before {
+  display: block;
+  margin-bottom: 8px;
+  font: 900 20px/1 "Fa Solid 900", "Font Awesome 6 Free";
+  color: #ffbba1;
+}
+.main_hero .lp_stat:nth-child(1)::before { content: "\f559"; }
+.main_hero .lp_stat:nth-child(2)::before { content: "\f1ad"; }
+.main_hero .lp_stat:nth-child(3)::before { content: "\f274"; }
+.main_hero .lp_stat .process_number { color: #ffbba1; font-size: 30px; line-height: 34px; }
+.main_hero .lp_stat .card_desc { color: rgba(255, 255, 255, .88); }
+
+/* Formulario: título y subtítulo más compactos */
+.main_hero .form_card .heading_frame-form .heading-section { font-size: 22px; line-height: 26px; }
+.main_hero .form_card .heading_frame-form { margin-bottom: 8px; }
+
+/* Flujo bajo el formulario: más grande */
+.main_hero .form_card:has(> .lp_ruta) { padding: 16px 24px 18px; }
+.main_hero .form_card > .lp_ruta { border-top: 0; padding-top: 0; }
+.main_hero .lp_ruta .lp_ruta_et { display: none; }
+.main_hero .lp_ruta .lp_pasos { gap: 10px; }
+.main_hero .lp_ruta .lp_pasos::before { left: 16px; right: 40px; top: 15px; }
+.main_hero .lp_ruta .lp_paso_n { width: 32px; height: 32px; margin-bottom: 8px; font-size: 14px; }
+.main_hero .lp_ruta .lp_paso_t { font-size: 15px; line-height: 1.2; font-weight: 700; }
+
+/* ---------- Hero en pantallas angostas: primero el formulario ---------- */
+@media (max-width: 991px) {
+  .main_hero { margin-top: 84px; }
+  .main_hero .bento_grid_templates { display: flex !important; flex-direction: column; gap: 16px; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(1) { display: contents; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(2) { order: 2; display: flex; flex-direction: column; gap: 16px; }
+  .main_hero .bento_grid_templates > .w-layout-cell:nth-child(3) { display: none; }
+  .main_hero .chipset_cards { display: none; }
+  .main_hero h1.text-displaymedium { order: 1; color: #151f47; font-size: 26px; line-height: 30px; letter-spacing: -.3px; }
+  .u-theme-dark .main_hero h1.text-displaymedium { color: #fff; }
+  .main_hero .form_card:has(> .info_hero_template) { order: 3; }
+  .main_hero .lp_foto { display: none; }
+  .main_hero .form_card .heading_frame-form { display: none; }
+  .main_hero .lp_ruta .lp_ruta_et { display: none; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .main_hero { margin-top: 124px; }
+  .main_hero h1.text-displaymedium { font-size: 34px; line-height: 38px; }
+}
+/* las cifras de la tarjeta sobre fondo claro en celular/tablet */
+@media (max-width: 991px) {
+  .main_hero .form_card:has(> .info_hero_template) {
+    background: transparent;
+    border: 0;
+    padding: 4px 0 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .main_hero .lp_stat .process_number { color: #db541f; font-size: 22px; line-height: 26px; }
+  .main_hero .lp_stat .card_desc { color: #151f47; }
+  .main_hero .lp_stat::before { color: #3061aa; font-size: 18px; }
+  .u-theme-dark .main_hero .lp_stat .card_desc { color: #e8ecf6; }
+  .u-theme-dark .main_hero .lp_stat::before { color: #7ec0e5; }
+}
+
+/* ---------- Compactar el resto de la página ---------- */
+.section_title, .faq_section h2, .process_section h2, .cta_section .heading-section.is-cta { font-size: 32px; line-height: 38px; }
+.section_sub { line-height: 22px; }
+.beneficios_section { padding-top: 40px; padding-bottom: 40px; }
+.beneficio_card { padding: 22px 24px; }
+.beneficio_card .card_desc { line-height: 19px; margin: 8px 0 10px; }
+.brands_section { padding-top: 32px; padding-bottom: 44px; }
+@media (max-width: 767px) {
+  .section_title, .faq_section h2, .process_section h2 { font-size: 24px; line-height: 30px; }
+  .cta_section .heading-section.is-cta { font-size: 22px; line-height: 28px; }
+  .beneficios_section { padding-top: 32px; padding-bottom: 32px; }
+  .brands_section h2 { font-size: 24px; line-height: 28px; }
+}
+
+/* ---------- Tarjetas que ahora llevan al formulario ---------- */
+.beneficio_card, .process_grid .card_wrapper.is-step, .bridge_grid .card_wrapper.is-bridge { cursor: pointer; }
+.beneficio_card a, .bridge_grid a { cursor: pointer; }
+
+/* ---------- Barra fija del celular: WhatsApp (solo ícono) + Cotizar ---------- */
+@media (max-width: 479px) {
+  .mobile_bar .bar.lp-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+  .mobile_bar .bar.lp-bar .lp-bar-wa {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8ecf4;
+    color: #25a244;
+    font: 400 24px/1 "Fa Brands 400", "Font Awesome 6 Brands";
+    text-decoration: none;
+    box-shadow: 4px 4px 10px rgba(15, 23, 42, .12), -4px -4px 10px rgba(255, 255, 255, .9);
+  }
+  .mobile_bar .bar.lp-bar .lp-bar-cta {
+    flex: 1 1 auto;
+    height: 48px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #151f47;
+    color: #fff;
+    font: 700 16px/1 Nunito, sans-serif;
+    text-decoration: none;
+  }
+  .mobile_bar .bar.lp-bar .lp-bar-cta::after { content: "\f1d8"; font: 900 15px/1 "Fa Solid 900", "Font Awesome 6 Free"; }
+}
